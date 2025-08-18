@@ -21,4 +21,27 @@ export class ProductsService {
     const newProduct = new this.productModel(product);
     return newProduct.save();
   }
+
+  async getProduct({ id }: { id: string }): Promise<Product> {
+    const product = await this.productModel.findById(id).exec();
+    return product;
+  }
+
+  async updateStock({
+    id,
+    quantity,
+  }: {
+    id: string;
+    quantity: number;
+  }): Promise<{ success: boolean }> {
+    const product = await this.productModel.findById(id).exec();
+    if (!product) {
+      return { success: false };
+    }
+
+    product.stock += quantity;
+    await product.save();
+
+    return { success: true };
+  }
 }

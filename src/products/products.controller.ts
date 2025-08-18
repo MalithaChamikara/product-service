@@ -25,4 +25,17 @@ export class ProductsController {
     const newProduct = await this.productService.addProduct(product);
     return { product: newProduct };
   }
+  @GrpcMethod('ProductService', 'GetProduct')
+  async getProduct(data: { id: string }) {
+    const product = await this.productService.getProduct(data);
+    return { product };
+  }
+
+  @GrpcMethod('ProductService', 'UpdateStock')
+  async updateStock(data: {
+    id: string;
+    quantity: number;
+  }): Promise<{ success: boolean }> {
+    return this.productService.updateStock(data);
+  }
 }
